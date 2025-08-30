@@ -1,0 +1,1339 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://alapvi.github.io/docker/basics/basics/">
+      
+      
+        <link rel="prev" href="../intro/">
+      
+      
+        <link rel="next" href="../act01/">
+      
+      
+      <link rel="icon" href="../../images/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+    
+    
+      
+        <title>Conceptos básicos - Conceptos de Docker</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#conceptos-basicos" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="Conceptos de Docker" class="md-header__button md-logo" aria-label="Conceptos de Docker" data-md-component="logo">
+      
+  <img src="../../images/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Conceptos de Docker
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Conceptos básicos
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Conceptos de Docker" class="md-nav__button md-logo" aria-label="Conceptos de Docker" data-md-component="logo">
+      
+  <img src="../../images/logo.png" alt="logo">
+
+    </a>
+    Conceptos de Docker
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Presentación
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Docker
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Docker
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introducción
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Conceptos básicos
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Conceptos básicos
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-fundamentos-de-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      1) Fundamentos de Docker
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1) Fundamentos de Docker">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-que-es-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 ¿Qué es Docker?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-hola-mundo-con-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 Hola Mundo con Docker
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-crear-listar-detener-y-borrar-contenedores-imagenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 Crear, listar, detener y borrar contenedores / imágenes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-publicacion-de-puertos-y-modo-detached" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4 Publicación de puertos y modo “detached”
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-ejemplo-con-mysql-y-multiples-instancias" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.5 Ejemplo con MySQL y múltiples instancias
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-logs-de-contenedores" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.6 Logs de contenedores
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-volumenes-y-redes" class="md-nav__link">
+    <span class="md-ellipsis">
+      2) Volúmenes y redes
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2) Volúmenes y redes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-que-son-los-volumenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 ¿Qué son los volúmenes?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-ejemplo-de-volumen-con-mysql" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Ejemplo de volumen con MySQL
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-redes-de-contenedores" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Redes de contenedores
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-ejemplo-practico-conectar-phpmyadmin-a-mysql-a-traves-de-una-red-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Ejemplo práctico: conectar phpMyAdmin a MySQL a través de una red Docker
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-terminal-interactiva-y-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 Terminal interactiva y -it
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-ejercicios-propuestos-para-el-aula" class="md-nav__link">
+    <span class="md-ellipsis">
+      3) Ejercicios propuestos (para el aula)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-buenas-practicas-y-apuntes-finales" class="md-nav__link">
+    <span class="md-ellipsis">
+      4) Buenas prácticas y apuntes finales
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../act01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Actividad MySQL+phpMyAdmin
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../act02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Actividad PostgreSQL+pgAdmin
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Docker Compose
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dockerfileguide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Dockerfile
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../actjavadocker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Actividad java-weather
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Control de versiones
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Control de versiones
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../git_gith/intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introducción
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../git_gith/introgit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Git
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../git_gith/instalacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Instalación de Git
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../git_gith/usobasico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Uso básico de Git
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../git_gith/usoavanzado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Uso avanzado de Git
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../git_gith/ramas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Ramas
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../git_gith/emergencia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Git Stash y Git Rebase
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../git_gith/mkdocs_gh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mkdocs y GitHub
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-fundamentos-de-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      1) Fundamentos de Docker
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1) Fundamentos de Docker">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-que-es-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 ¿Qué es Docker?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-hola-mundo-con-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 Hola Mundo con Docker
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-crear-listar-detener-y-borrar-contenedores-imagenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 Crear, listar, detener y borrar contenedores / imágenes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-publicacion-de-puertos-y-modo-detached" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4 Publicación de puertos y modo “detached”
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-ejemplo-con-mysql-y-multiples-instancias" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.5 Ejemplo con MySQL y múltiples instancias
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-logs-de-contenedores" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.6 Logs de contenedores
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-volumenes-y-redes" class="md-nav__link">
+    <span class="md-ellipsis">
+      2) Volúmenes y redes
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2) Volúmenes y redes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-que-son-los-volumenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 ¿Qué son los volúmenes?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-ejemplo-de-volumen-con-mysql" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Ejemplo de volumen con MySQL
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-redes-de-contenedores" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Redes de contenedores
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-ejemplo-practico-conectar-phpmyadmin-a-mysql-a-traves-de-una-red-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Ejemplo práctico: conectar phpMyAdmin a MySQL a través de una red Docker
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-terminal-interactiva-y-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 Terminal interactiva y -it
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-ejercicios-propuestos-para-el-aula" class="md-nav__link">
+    <span class="md-ellipsis">
+      3) Ejercicios propuestos (para el aula)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-buenas-practicas-y-apuntes-finales" class="md-nav__link">
+    <span class="md-ellipsis">
+      4) Buenas prácticas y apuntes finales
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="conceptos-basicos">Conceptos Básicos</h1>
+<blockquote>
+<p>Documentación oficial: <a href="https://docs.docker.com/">https://docs.docker.com/</a><br />
+Docker Hub (registro de imágenes): <a href="https://hub.docker.com/">https://hub.docker.com/</a></p>
+</blockquote>
+<hr />
+<h2 id="1-fundamentos-de-docker">1) Fundamentos de Docker</h2>
+<h3 id="11-que-es-docker">1.1 ¿Qué es Docker?</h3>
+<p><strong>Docker</strong> es una plataforma para crear, distribuir y ejecutar aplicaciones dentro de <strong>contenedores</strong>. Un contenedor es una instancia <strong>aislada</strong> de una <strong>imagen</strong> (plantilla inmutable que incluye el sistema de archivos y metadatos para ejecutar un proceso). Los contenedores comparten el kernel del sistema anfitrión, lo que los hace <strong>ligeros</strong> y <strong>rápidos</strong> al compararlos con máquinas virtuales tradicionales.</p>
+<ul>
+<li><strong>Imagen</strong>: blueprint/capa de software de solo lectura (taggeada por versiones, ej. <code>nginx:1.27-alpine</code>).  </li>
+<li><strong>Contenedor</strong>: instancia en ejecución de una imagen; tiene su propio FS, procesos, red y configuración.  </li>
+<li><strong>Registro</strong>: repositorio de imágenes (p. ej., <strong>Docker Hub</strong>).  </li>
+<li><strong>Volumen</strong>: mecanismo para <strong>persistir</strong> datos.  </li>
+<li><strong>Red</strong>: capa de conectividad entre contenedores, con <strong>DNS interno</strong> por nombre.</li>
+</ul>
+<p><strong>Referencias:</strong><br />
+- Get Started: <a href="https://docs.docker.com/get-started/">https://docs.docker.com/get-started/</a><br />
+- Overview: <a href="https://docs.docker.com/guides/overview/what-is-docker/">https://docs.docker.com/guides/overview/what-is-docker/</a></p>
+<hr />
+<h3 id="12-hola-mundo-con-docker">1.2 Hola Mundo con Docker</h3>
+<p>Arrancamos un contenedor efímero de Alpine Linux, ejecutamos un comando y salimos. La opción <code>--rm</code> borra el contenedor al terminar:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>docker<span class="w"> </span>run<span class="w"> </span>hello-world
+</span></code></pre></div>
+<p><strong>Referencias:</strong><br />
+- <code>docker run</code>: <a href="https://docs.docker.com/reference/cli/docker/container/run/">https://docs.docker.com/reference/cli/docker/container/run/</a></p>
+<hr />
+<h3 id="13-crear-listar-detener-y-borrar-contenedores-imagenes">1.3 Crear, listar, detener y borrar contenedores / imágenes</h3>
+<p><strong>Listados y estado</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>docker<span class="w"> </span>ps<span class="w">          </span><span class="c1"># contenedores activos</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>docker<span class="w"> </span>ps<span class="w"> </span>-a<span class="w">       </span><span class="c1"># todos (incluye parados)</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>docker<span class="w"> </span>images<span class="w">      </span><span class="c1"># imágenes locales</span>
+</span></code></pre></div>
+<p><strong>Detener / iniciar / eliminar contenedores</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>docker<span class="w"> </span>stop<span class="w"> </span>NOMBRE_O_ID
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>docker<span class="w"> </span>start<span class="w"> </span>NOMBRE_O_ID
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>docker<span class="w"> </span>rm<span class="w"> </span>NOMBRE_O_ID<span class="w">            </span><span class="c1"># elimina (debe estar detenido)</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>docker<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>NOMBRE_O_ID<span class="w">         </span><span class="c1"># forzar eliminación (detiene y borra)</span>
+</span></code></pre></div>
+<p><strong>Eliminar imágenes</strong> (si no hay contenedores que dependan de ellas)</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>docker<span class="w"> </span>rmi<span class="w"> </span>REPO:TAG
+</span></code></pre></div>
+<p><strong>Prune (limpieza de recursos “huérfanos”)</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>docker<span class="w"> </span>container<span class="w"> </span>prune<span class="w">   </span><span class="c1"># contenedores parados</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>docker<span class="w"> </span>image<span class="w"> </span>prune<span class="w">       </span><span class="c1"># capas/imágenes sin uso</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>docker<span class="w"> </span>system<span class="w"> </span>prune<span class="w">      </span><span class="c1"># contenedores + imágenes + redes no usadas (cuidado)</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>docker<span class="w"> </span>image<span class="w"> </span>prune<span class="w"> </span>-a<span class="w">    </span><span class="c1"># incluye imágenes sin ningún tag (más agresivo)</span>
+</span></code></pre></div>
+<p><strong>Referencias:</strong><br />
+- Container CLI: <a href="https://docs.docker.com/reference/cli/docker/container/">https://docs.docker.com/reference/cli/docker/container/</a><br />
+- Image CLI: <a href="https://docs.docker.com/reference/cli/docker/image/">https://docs.docker.com/reference/cli/docker/image/</a></p>
+<hr />
+<h3 id="14-publicacion-de-puertos-y-modo-detached">1.4 Publicación de puertos y modo “detached”</h3>
+<ul>
+<li><strong>Publish (-p)</strong> expone un puerto del contenedor en el <strong>host</strong>: <code>-p HOST:CONTENEDOR</code>.  </li>
+<li>Ej.: <code>-p 8080:80</code> → accedes en <code>http://localhost:8080</code> al puerto 80 del contenedor.</li>
+<li>Limitar a loopback: <code>-p 127.0.0.1:8080:80</code> (no accesible desde otras máquinas).</li>
+<li><strong>Detached (-d)</strong> arranca el contenedor en <strong>segundo plano</strong>.</li>
+</ul>
+<p><strong>Ejemplo con Nginx:</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>web<span class="w"> </span>-p<span class="w"> </span><span class="m">127</span>.0.0.1:8080:80<span class="w"> </span>nginx:1.27-alpine
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>docker<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>web<span class="w">    </span><span class="c1"># ver logs en tiempo real</span>
+</span></code></pre></div>
+<p><strong>Referencias:</strong><br />
+- Publish ports: <a href="https://docs.docker.com/reference/cli/docker/container/run/#publish">https://docs.docker.com/reference/cli/docker/container/run/#publish</a><br />
+- Detached: <a href="https://docs.docker.com/reference/cli/docker/container/run/#detach">https://docs.docker.com/reference/cli/docker/container/run/#detach</a>  </p>
+<hr />
+<h3 id="15-ejemplo-con-mysql-y-multiples-instancias">1.5 Ejemplo con MySQL y <strong>múltiples instancias</strong></h3>
+<p>Usaremos la imagen oficial de MySQL (Docker Hub) y crearemos <strong>dos instancias</strong> con <strong>volúmenes dedicados</strong> y puertos publicados diferentes (opcional si quieres acceso desde el host).</p>
+<blockquote>
+<p><strong>Nota</strong>: Para permitir que <code>root</code> conecte desde otro contenedor o host, definimos <code>MYSQL_ROOT_HOST=%</code>. En producción, crea usuarios específicos con permisos mínimos.</p>
+</blockquote>
+<p><strong>Instancia A (puerto host 3307):</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>mysql-a<span class="w">   </span>-e<span class="w"> </span><span class="nv">MYSQL_ROOT_PASSWORD</span><span class="o">=</span><span class="m">123456</span><span class="w">   </span>-e<span class="w"> </span><span class="nv">MYSQL_ROOT_HOST</span><span class="o">=</span>%<span class="w"> </span>-p<span class="w"> </span><span class="m">3307</span>:3306<span class="w"> </span>mysql:8.0
+</span></code></pre></div>
+<p><strong>Instancia B (puerto host 3308):</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>mysql-b<span class="w">   </span>-e<span class="w"> </span><span class="nv">MYSQL_ROOT_PASSWORD</span><span class="o">=</span>abcdef<span class="w">   </span>-e<span class="w"> </span><span class="nv">MYSQL_ROOT_HOST</span><span class="o">=</span>%<span class="w"> </span>-p<span class="w"> </span><span class="m">3308</span>:3306<span class="w"> </span>mysql:8.0
+</span></code></pre></div>
+<p><strong>Verificar que ambas corren:</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>docker<span class="w"> </span>ps
+</span></code></pre></div>
+<p>Ahora puedes conectar desde un cliente  a <code>localhost:3307</code> y <code>localhost:3308</code> con los passwords definidos.</p>
+<blockquote>
+<p><strong>Alternativa sin exponer puertos</strong>: omite <code>-p</code> y conéctate desde otro contenedor (p. ej., <code>phpMyAdmin</code>) en la misma <strong>red</strong>.</p>
+</blockquote>
+<p><strong>Referencias:</strong><br />
+- MySQL (Docker Hub): <a href="https://hub.docker.com/_/mysql">https://hub.docker.com/_/mysql</a>  </p>
+<hr />
+<h3 id="16-logs-de-contenedores">1.6 Logs de contenedores</h3>
+<p>Consulta y depura la salida estándar (STDOUT/STDERR) de tus contenedores:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>docker<span class="w"> </span>logs<span class="w"> </span>CONTAINER
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>docker<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>CONTAINER<span class="w">          </span><span class="c1"># seguir en tiempo real (follow)</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>docker<span class="w"> </span>logs<span class="w"> </span>--tail<span class="o">=</span><span class="m">100</span><span class="w"> </span>CONTAINER<span class="w">  </span><span class="c1"># últimas 100 líneas</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>docker<span class="w"> </span>logs<span class="w"> </span>--since<span class="o">=</span>10m<span class="w"> </span>CONTAINER<span class="w"> </span><span class="c1"># últimos 10 minutos</span>
+</span></code></pre></div>
+<p><strong>Referencias:</strong><br />
+- Logs: <a href="https://docs.docker.com/config/containers/logging/">https://docs.docker.com/config/containers/logging/</a></p>
+<hr />
+<h2 id="2-volumenes-y-redes">2) Volúmenes y redes</h2>
+<h3 id="21-que-son-los-volumenes">2.1 ¿Qué son los volúmenes?</h3>
+<p>Los <strong>volúmenes</strong> permiten <strong>persistir</strong> datos fuera del sistema de archivos efímero del contenedor. Son ideales para bases de datos u otros datos que no deben perderse si el contenedor se recrea.</p>
+<p><strong>Tipos principales:</strong>
+- <strong>Named volumes</strong>: gestionados por Docker. Portables y desacoplados del FS del host.<br />
+- <strong>Bind mounts</strong>: montan una <strong>ruta del host</strong> en el contenedor (<code>host_path:container_path</code>). Útiles en desarrollo.<br />
+- <strong>Anonymous volumes</strong>: creados sin nombre; Docker los gestiona automáticamente (pueden quedar “huérfanos” si no se cuidan).<br />
+- (<strong>Opcional/Linux</strong>) <strong>tmpfs</strong>: almacenamiento en memoria (no persistente; útil para datos temporales).</p>
+<p><strong>Comandos base:</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>docker<span class="w"> </span>volume<span class="w"> </span>create<span class="w"> </span>mydata
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>docker<span class="w"> </span>volume<span class="w"> </span>ls
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>docker<span class="w"> </span>volume<span class="w"> </span>inspect<span class="w"> </span>mydata
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>docker<span class="w"> </span>volume<span class="w"> </span>rm<span class="w"> </span>mydata
+</span></code></pre></div>
+<p><strong>Referencias:</strong><br />
+- Storage (volúmenes/binds): <a href="https://docs.docker.com/storage/">https://docs.docker.com/storage/</a><br />
+- Volúmenes: <a href="https://docs.docker.com/storage/volumes/">https://docs.docker.com/storage/volumes/</a><br />
+- Bind mounts: <a href="https://docs.docker.com/storage/bind-mounts/">https://docs.docker.com/storage/bind-mounts/</a></p>
+<hr />
+<h3 id="22-ejemplo-de-volumen-con-mysql">2.2 Ejemplo de <strong>volumen</strong> con MySQL</h3>
+<p>Creamos un volumen y lo montamos en <code>/var/lib/mysql</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>docker<span class="w"> </span>volume<span class="w"> </span>create<span class="w"> </span>mysql-data
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>mysql-db<span class="w">   </span>-e<span class="w"> </span><span class="nv">MYSQL_ROOT_PASSWORD</span><span class="o">=</span><span class="m">123456</span><span class="w">   </span>-e<span class="w"> </span><span class="nv">MYSQL_ROOT_HOST</span><span class="o">=</span>%<span class="w">   </span>-v<span class="w"> </span>mysql-data:/var/lib/mysql<span class="w">   </span>mysql:8.0
+</span></code></pre></div>
+<ul>
+<li><strong>Persistencia</strong>: si eliminas el contenedor (<code>docker rm -f mysql-db</code>) y vuelves a crearlo montando el <strong>mismo volumen</strong>, los datos siguen ahí.</li>
+<li><strong>Bind mount para configuración</strong> (opcional): por ejemplo, montar un <code>my.cnf</code> personalizado:</li>
+</ul>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>mysql-db<span class="w">   </span>-e<span class="w"> </span><span class="nv">MYSQL_ROOT_PASSWORD</span><span class="o">=</span><span class="m">123456</span><span class="w">   </span>-e<span class="w"> </span><span class="nv">MYSQL_ROOT_HOST</span><span class="o">=</span>%<span class="w">   </span>-v<span class="w"> </span>mysql-data:/var/lib/mysql<span class="w">   </span>-v<span class="w"> </span><span class="nv">$PWD</span>/my.cnf:/etc/mysql/conf.d/my.cnf:ro<span class="w">   </span>mysql:8.0
+</span></code></pre></div>
+<blockquote>
+<p>En Windows PowerShell, usa <code>${PWD}</code> o una ruta absoluta.</p>
+</blockquote>
+<hr />
+<h3 id="23-redes-de-contenedores">2.3 Redes de contenedores</h3>
+<p>Docker provee una red <code>bridge</code> por defecto, pero las <strong>redes definidas por el usuario</strong> ofrecen <strong>DNS interno</strong> (resolución por nombre de contenedor), aislamiento y control fino.</p>
+<p><strong>Crear y explorar redes:</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>docker<span class="w"> </span>network<span class="w"> </span>create<span class="w"> </span>app-net
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>docker<span class="w"> </span>network<span class="w"> </span>ls
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>docker<span class="w"> </span>network<span class="w"> </span>inspect<span class="w"> </span>app-net
+</span></code></pre></div>
+<p><strong>Conectar contenedores a una red</strong><br />
+- Durante el <code>run</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>mysql-db<span class="w"> </span>--network<span class="w"> </span>app-net<span class="w">   </span>-e<span class="w"> </span><span class="nv">MYSQL_ROOT_PASSWORD</span><span class="o">=</span><span class="m">123456</span><span class="w">   </span>-e<span class="w"> </span><span class="nv">MYSQL_ROOT_HOST</span><span class="o">=</span>%<span class="w">   </span>-v<span class="w"> </span>mysql-data:/var/lib/mysql<span class="w">   </span>mysql:8.0
+</span></code></pre></div>
+<ul>
+<li>O a posteriori:</li>
+</ul>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>docker<span class="w"> </span>network<span class="w"> </span>connect<span class="w"> </span>app-net<span class="w"> </span>mysql-db
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>docker<span class="w"> </span>network<span class="w"> </span>connect<span class="w"> </span>app-net<span class="w"> </span>phpmyadmin
+</span></code></pre></div>
+<p><strong>Referencias:</strong><br />
+- Networking: <a href="https://docs.docker.com/network/">https://docs.docker.com/network/</a><br />
+- Bridge driver: <a href="https://docs.docker.com/network/drivers/bridge/">https://docs.docker.com/network/drivers/bridge/</a></p>
+<hr />
+<h3 id="24-ejemplo-practico-conectar-phpmyadmin-a-mysql-a-traves-de-una-red-docker">2.4 Ejemplo práctico: conectar <strong>phpMyAdmin</strong> a <strong>MySQL</strong> a través de una red Docker</h3>
+<blockquote>
+<p>No expondremos MySQL al host; sólo <code>phpMyAdmin</code> (para acceder vía navegador). La comunicación <code>phpMyAdmin ↔ MySQL</code> será interna por la red <code>app-net</code>.</p>
+</blockquote>
+<p>1) <strong>Crear red y volumen</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>docker<span class="w"> </span>network<span class="w"> </span>create<span class="w"> </span>app-net
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>docker<span class="w"> </span>volume<span class="w"> </span>create<span class="w"> </span>mysql-data
+</span></code></pre></div>
+<p>2) <strong>Arrancar MySQL</strong> (sin <code>-p</code>)</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>mysql-db<span class="w"> </span>--network<span class="w"> </span>app-net<span class="w">   </span>-e<span class="w"> </span><span class="nv">MYSQL_ROOT_PASSWORD</span><span class="o">=</span><span class="m">123456</span><span class="w">   </span>-e<span class="w"> </span><span class="nv">MYSQL_ROOT_HOST</span><span class="o">=</span>%<span class="w">   </span>-v<span class="w"> </span>mysql-data:/var/lib/mysql<span class="w">   </span>mysql:8.0
+</span></code></pre></div>
+<p>3) <strong>Arrancar phpMyAdmin</strong> (publicando su web en el host)</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>phpmyadmin<span class="w"> </span>--network<span class="w"> </span>app-net<span class="w">   </span>-e<span class="w"> </span><span class="nv">PMA_ARBITRARY</span><span class="o">=</span><span class="m">1</span><span class="w">   </span>-p<span class="w"> </span><span class="m">8081</span>:80<span class="w">   </span>phpmyadmin:5.2.1
+</span></code></pre></div>
+<p>4) <strong>Entrar a phpMyAdmin</strong> en <code>http://localhost:8081/</code><br />
+   - <strong>Servidor</strong>: <code>mysql-db</code>  (nombre del contenedor MySQL)<br />
+   - <strong>Usuario</strong>: <code>root</code><br />
+   - <strong>Contraseña</strong>: <code>123456</code></p>
+<blockquote>
+<p>Si no conecta, revisa: <code>docker ps</code>, <code>docker logs mysql-db</code>, <code>docker logs phpmyadmin</code>, y <code>docker network inspect app-net</code>.</p>
+</blockquote>
+<p><strong>Referencias:</strong><br />
+- phpMyAdmin (Docker Hub): <a href="https://hub.docker.com/_/phpmyadmin">https://hub.docker.com/_/phpmyadmin</a><br />
+- MySQL (Docker Hub): <a href="https://hub.docker.com/_/mysql">https://hub.docker.com/_/mysql</a></p>
+<hr />
+<h3 id="25-terminal-interactiva-y-it">2.5 Terminal interactiva y <code>-it</code></h3>
+<ul>
+<li><code>-i</code> mantiene STDIN abierto.  </li>
+<li><code>-t</code> asigna una <strong>pseudo‑TTY</strong> (modo “terminal”).  </li>
+<li>Junto con <code>--rm</code>, ideal para sesiones efímeras de depuración.</li>
+</ul>
+<p><strong>Nuevos contenedores (shell interactivo):</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>alpine:3.20<span class="w"> </span>sh
+</span></code></pre></div>
+<p><strong>Entrar a un contenedor ya en ejecución:</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>mysql-db<span class="w"> </span>sh
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="c1"># o si la imagen trae bash:</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="c1"># docker exec -it mysql-db bash</span>
+</span></code></pre></div>
+<blockquote>
+<p>Usa <code>exit</code> para salir de la shell dentro del contenedor.</p>
+</blockquote>
+<p><strong>Referencias:</strong><br />
+- <code>docker exec</code>: <a href="https://docs.docker.com/reference/cli/docker/container/exec/">https://docs.docker.com/reference/cli/docker/container/exec/</a></p>
+<hr />
+<h2 id="3-ejercicios-propuestos-para-el-aula">3) Ejercicios propuestos (para el aula)</h2>
+<ol>
+<li><strong>Hola Nginx</strong>: levanta <code>nginx:alpine</code> en el puerto <code>127.0.0.1:8080:80</code>, visualiza la página por defecto y observa logs con <code>docker logs -f</code>.</li>
+<li><strong>Múltiples MySQL</strong>: crea <code>mysql-a</code> y <code>mysql-b</code> con volúmenes distintos y (opcional) puertos <code>3307</code>/<code>3308</code>. Comprueba que persisten datos tras recrear contenedores.</li>
+<li><strong>Red interna</strong>: conecta <code>phpmyadmin</code> a <code>mysql-db</code> <strong>sin</strong> publicar el puerto de MySQL usando una red definida por el usuario.</li>
+<li><strong>Bind mount</strong>: sirve contenido estático con Nginx montando <code>./site:/usr/share/nginx/html:ro</code> y modifica un HTML en caliente.</li>
+<li><strong>Depuración con -it</strong>: entra a <code>mysql-db</code> con <code>docker exec -it mysql-db sh</code> y explora <code>/var/lib/mysql</code>.</li>
+<li><strong>Limpieza</strong>: elimina contenedores, redes y volúmenes creados; mide el impacto de <code>docker system prune</code> (lee la ayuda antes).</li>
+</ol>
+<hr />
+<h2 id="4-buenas-practicas-y-apuntes-finales">4) Buenas prácticas y apuntes finales</h2>
+<ul>
+<li><strong>Fija versiones</strong> de imágenes (evita <code>latest</code> en producción).  </li>
+<li><strong>Minimiza</strong> imágenes (alpine/distroless) y usa <strong>multi‑stage builds</strong>.  </li>
+<li><strong>No</strong> hardcodees secretos en Dockerfile o repos; usa variables inyectadas/secret managers.  </li>
+<li><strong>Publica</strong> sólo puertos necesarios; restringe a <code>127.0.0.1</code> cuando proceda.  </li>
+<li>Añade <strong>healthchecks</strong> y políticas <code>restart</code> si es necesario.  </li>
+<li>Lee la ficha de cada imagen en <strong>Docker Hub</strong> (variables requeridas, puertos, volúmenes, ejemplos).  </li>
+</ul>
+<p><strong>Referencias generales:</strong><br />
+- Docker Docs: <a href="https://docs.docker.com/">https://docs.docker.com/</a><br />
+- Docker Hub: <a href="https://hub.docker.com/">https://hub.docker.com/</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["content.code.copy"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+    
+  </body>
+</html>

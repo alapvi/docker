@@ -1,0 +1,1718 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://alapvi.github.io/docker/basics/compose/">
+      
+      
+        <link rel="prev" href="../act02/">
+      
+      
+        <link rel="next" href="../dockerfileguide/">
+      
+      
+      <link rel="icon" href="../../images/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+    
+    
+      
+        <title>Docker Compose - Conceptos de Docker</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#docker-compose" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="Conceptos de Docker" class="md-header__button md-logo" aria-label="Conceptos de Docker" data-md-component="logo">
+      
+  <img src="../../images/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Conceptos de Docker
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Docker Compose
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Conceptos de Docker" class="md-nav__button md-logo" aria-label="Conceptos de Docker" data-md-component="logo">
+      
+  <img src="../../images/logo.png" alt="logo">
+
+    </a>
+    Conceptos de Docker
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Presentación
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Docker
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Docker
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introducción
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Conceptos básicos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../act01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Actividad MySQL+phpMyAdmin
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../act02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Actividad PostgreSQL+pgAdmin
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Docker Compose
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Docker Compose
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-caso-de-estudio" class="md-nav__link">
+    <span class="md-ellipsis">
+      1) Caso de estudio
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-lectura-linea-a-linea" class="md-nav__link">
+    <span class="md-ellipsis">
+      2) Lectura “línea a línea”
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2) Lectura “línea a línea”">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-cabecera-y-bloque-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Cabecera y bloque services
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-servicio-db-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Servicio db (PostgreSQL)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-servicio-pgadmin-cliente-web-para-postgres" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Servicio pgAdmin (cliente web para Postgres)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-bloque-volumes-toplevel" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Bloque volumes top‑level
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-redes-y-resolucion-de-nombres-como-se-comunican" class="md-nav__link">
+    <span class="md-ellipsis">
+      3) Redes y resolución de nombres (cómo se comunican)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-puesta-en-marcha-y-uso" class="md-nav__link">
+    <span class="md-ellipsis">
+      4) Puesta en marcha y uso
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4) Puesta en marcha y uso">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-preparacion-si-external-true-en-el-volumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Preparación (si external: true en el volumen)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Arranque
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-acceso-a-pgadmin" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Acceso a pgAdmin
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-registrar-el-servidor-postgresql-en-pgadmin" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 Registrar el servidor PostgreSQL en pgAdmin
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-comandos-utiles-del-ciclo-de-vida" class="md-nav__link">
+    <span class="md-ellipsis">
+      5) Comandos útiles del ciclo de vida
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-version-mejorada-con-env-y-healthcheck" class="md-nav__link">
+    <span class="md-ellipsis">
+      6) Versión “mejorada” con .env y healthcheck
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-bis-version-mejorada-con-volumen-de-datos-mapeado-a-data-bind-mount" class="md-nav__link">
+    <span class="md-ellipsis">
+      6 bis) Versión “mejorada” con volumen de datos mapeado a ./data (bind mount)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6 bis) Versión “mejorada” con volumen de datos mapeado a ./data (bind mount)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preparacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Preparación
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#env-igual-que-antes" class="md-nav__link">
+    <span class="md-ellipsis">
+      .env (igual que antes)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docker-composeyml-bind-mount-a-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      docker-compose.yml (bind mount a ./data)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-variantes-comunes" class="md-nav__link">
+    <span class="md-ellipsis">
+      7) Variantes comunes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-solucion-de-problemas-faq" class="md-nav__link">
+    <span class="md-ellipsis">
+      8) Solución de problemas (FAQ)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-resumen-de-aprendizaje-clave" class="md-nav__link">
+    <span class="md-ellipsis">
+      9) Resumen de aprendizaje clave
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-preguntas-de-verificacion-para-el-alumnado" class="md-nav__link">
+    <span class="md-ellipsis">
+      10) Preguntas de verificación para el alumnado
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10) Preguntas de verificación para el alumnado">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-conceptuales-respuesta-corta" class="md-nav__link">
+    <span class="md-ellipsis">
+      A. Conceptuales (respuesta corta)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-verdadero-falso" class="md-nav__link">
+    <span class="md-ellipsis">
+      B. Verdadero / Falso
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-eleccion-multiple-elige-una" class="md-nav__link">
+    <span class="md-ellipsis">
+      C. Elección múltiple (elige una)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dockerfileguide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Dockerfile
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../actjavadocker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Actividad java-weather
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Control de versiones
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Control de versiones
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../git_gith/intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introducción
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../git_gith/introgit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Git
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../git_gith/instalacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Instalación de Git
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../git_gith/usobasico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Uso básico de Git
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../git_gith/usoavanzado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Uso avanzado de Git
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../git_gith/ramas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Ramas
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../git_gith/emergencia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Git Stash y Git Rebase
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../git_gith/mkdocs_gh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mkdocs y GitHub
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-caso-de-estudio" class="md-nav__link">
+    <span class="md-ellipsis">
+      1) Caso de estudio
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-lectura-linea-a-linea" class="md-nav__link">
+    <span class="md-ellipsis">
+      2) Lectura “línea a línea”
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2) Lectura “línea a línea”">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-cabecera-y-bloque-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Cabecera y bloque services
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-servicio-db-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Servicio db (PostgreSQL)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-servicio-pgadmin-cliente-web-para-postgres" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Servicio pgAdmin (cliente web para Postgres)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-bloque-volumes-toplevel" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Bloque volumes top‑level
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-redes-y-resolucion-de-nombres-como-se-comunican" class="md-nav__link">
+    <span class="md-ellipsis">
+      3) Redes y resolución de nombres (cómo se comunican)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-puesta-en-marcha-y-uso" class="md-nav__link">
+    <span class="md-ellipsis">
+      4) Puesta en marcha y uso
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4) Puesta en marcha y uso">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-preparacion-si-external-true-en-el-volumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Preparación (si external: true en el volumen)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Arranque
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-acceso-a-pgadmin" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Acceso a pgAdmin
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-registrar-el-servidor-postgresql-en-pgadmin" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 Registrar el servidor PostgreSQL en pgAdmin
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-comandos-utiles-del-ciclo-de-vida" class="md-nav__link">
+    <span class="md-ellipsis">
+      5) Comandos útiles del ciclo de vida
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-version-mejorada-con-env-y-healthcheck" class="md-nav__link">
+    <span class="md-ellipsis">
+      6) Versión “mejorada” con .env y healthcheck
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-bis-version-mejorada-con-volumen-de-datos-mapeado-a-data-bind-mount" class="md-nav__link">
+    <span class="md-ellipsis">
+      6 bis) Versión “mejorada” con volumen de datos mapeado a ./data (bind mount)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6 bis) Versión “mejorada” con volumen de datos mapeado a ./data (bind mount)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preparacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Preparación
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#env-igual-que-antes" class="md-nav__link">
+    <span class="md-ellipsis">
+      .env (igual que antes)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docker-composeyml-bind-mount-a-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      docker-compose.yml (bind mount a ./data)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-variantes-comunes" class="md-nav__link">
+    <span class="md-ellipsis">
+      7) Variantes comunes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-solucion-de-problemas-faq" class="md-nav__link">
+    <span class="md-ellipsis">
+      8) Solución de problemas (FAQ)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-resumen-de-aprendizaje-clave" class="md-nav__link">
+    <span class="md-ellipsis">
+      9) Resumen de aprendizaje clave
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-preguntas-de-verificacion-para-el-alumnado" class="md-nav__link">
+    <span class="md-ellipsis">
+      10) Preguntas de verificación para el alumnado
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10) Preguntas de verificación para el alumnado">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-conceptuales-respuesta-corta" class="md-nav__link">
+    <span class="md-ellipsis">
+      A. Conceptuales (respuesta corta)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-verdadero-falso" class="md-nav__link">
+    <span class="md-ellipsis">
+      B. Verdadero / Falso
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-eleccion-multiple-elige-una" class="md-nav__link">
+    <span class="md-ellipsis">
+      C. Elección múltiple (elige una)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="docker-compose">Docker Compose</h1>
+<blockquote>
+<p><strong>Objetivo:</strong> Entender en profundidad qué hace cada sección de este <code>docker-compose.yml</code>, cómo se comunican los servicios, cómo persisten datos con volúmenes y cómo mejorar el archivo para entornos reales de aula/producción.</p>
+</blockquote>
+<hr />
+<h2 id="1-caso-de-estudio">1) Caso de estudio</h2>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;3&#39;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nt">services</span><span class="p">:</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nt">db</span><span class="p">:</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres_database</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres:15.1</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres-db:/var/lib/postgresql/data</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">POSTGRES_PASSWORD=123456</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">  </span><span class="nt">pgAdmin</span><span class="p">:</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">db</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dpage/pgadmin4:6.17</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;8080:80&quot;</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PGADMIN_DEFAULT_PASSWORD=123456</span><span class="w"> </span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PGADMIN_DEFAULT_EMAIL=superman@google.com</span><span class="w"> </span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="nt">volumes</span><span class="p">:</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">  </span><span class="nt">postgres-db</span><span class="p">:</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">    </span><span class="nt">external</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span></code></pre></div>
+<hr />
+<h2 id="2-lectura-linea-a-linea">2) Lectura “línea a línea”</h2>
+<h3 id="21-cabecera-y-bloque-services">2.1 Cabecera y bloque <code>services</code></h3>
+<ul>
+<li>
+<p><code>version: '3'</code>: con la Compose Spec moderna, <strong>no es obligatorio</strong>. Puede omitirse y Compose detectará la versión automáticamente.</p>
+</li>
+<li>
+<p><code>services:</code>: define los <strong>servicios</strong> (contenedores) que formarán tu aplicación.</p>
+</li>
+</ul>
+<h3 id="22-servicio-db-postgresql">2.2 Servicio <code>db</code> (PostgreSQL)</h3>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">db</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres_database</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres:15.1</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">volumes</span><span class="p">:</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres-db:/var/lib/postgresql/data</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="nt">environment</span><span class="p">:</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">POSTGRES_PASSWORD=123456</span>
+</span></code></pre></div>
+<ul>
+<li>
+<p><strong><code>container_name</code></strong>: fija el nombre real del contenedor (<code>postgres_database</code>). <em>Consejo</em>: evita fijarlo si no es imprescindible; dejar que Compose gestione los nombres facilita el <strong>escalado</strong> y evita colisiones.</p>
+</li>
+<li>
+<p><strong><code>image: postgres:15.1</code></strong>: usa la imagen oficial de PostgreSQL, versionando explícitamente (bien evitar <code>latest</code>).</p>
+</li>
+<li>
+<p><strong><code>volumes</code></strong>: monta el volumen <strong><code>postgres-db</code></strong> en <code>/var/lib/postgresql/data</code> (directorio de datos). Esto <strong>persiste</strong> la información aunque borres el contenedor.</p>
+</li>
+<li>
+<p><strong><code>environment</code></strong>: variables que la imagen oficial consume para <strong>inicializar</strong> la base. Aquí defines la contraseña del superusuario <code>postgres</code>.</p>
+</li>
+</ul>
+<blockquote>
+<p><strong>Importante:</strong> en la parte inferior del YAML, <code>postgres-db</code> está marcado como <strong><code>external: true</code></strong>, por lo que <strong>debe existir</strong> previamente. Si no, Compose dará error.</p>
+</blockquote>
+<h3 id="23-servicio-pgadmin-cliente-web-para-postgres">2.3 Servicio <code>pgAdmin</code> (cliente web para Postgres)</h3>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">pgAdmin</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">depends_on</span><span class="p">:</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">db</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dpage/pgadmin4:6.17</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="nt">ports</span><span class="p">:</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;8080:80&quot;</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span><span class="nt">environment</span><span class="p">:</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PGADMIN_DEFAULT_PASSWORD=123456</span><span class="w"> </span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PGADMIN_DEFAULT_EMAIL=superman@google.com</span><span class="w"> </span>
+</span></code></pre></div>
+<ul>
+<li>
+<p><strong><code>depends_on: - db</code></strong>: arranca <code>db</code> antes que <code>pgAdmin</code>. Ojo: <strong>no</strong> garantiza que Postgres esté “listo”; solo orden de arranque. Para robustez, usa <strong>healthchecks</strong> (ver mejoras).</p>
+</li>
+<li>
+<p><strong><code>image</code></strong>: usa la imagen oficial de pgAdmin.</p>
+</li>
+<li>
+<p><strong><code>ports</code></strong>: publica <code>80</code> del contenedor en <code>8080</code> del host → abre <code>http://localhost:8080/</code>.</p>
+</li>
+<li>
+<p><strong><code>environment</code></strong>: credenciales por defecto de pgAdmin para el login inicial.</p>
+</li>
+</ul>
+<h3 id="24-bloque-volumes-toplevel">2.4 Bloque <code>volumes</code> top‑level</h3>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">volumes</span><span class="p">:</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">postgres-db</span><span class="p">:</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="nt">external</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span></code></pre></div>
+<ul>
+<li>
+<p>Declara que el volumen <strong><code>postgres-db</code></strong> es <strong>externo</strong> al proyecto. Compose <strong>no lo creará</strong>. Debe crearse antes, por ejemplo:
+  <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>docker<span class="w"> </span>volume<span class="w"> </span>create<span class="w"> </span>postgres-db
+</span></code></pre></div></p>
+</li>
+<li>
+<p>Si quieres que Compose lo gestione automáticamente, quita <code>external: true</code> y deja:
+  <div class="language-yaml highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">volumes</span><span class="p">:</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nt">postgres-db</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span>
+</span></code></pre></div></p>
+</li>
+</ul>
+<hr />
+<h2 id="3-redes-y-resolucion-de-nombres-como-se-comunican">3) Redes y resolución de nombres (cómo se comunican)</h2>
+<ul>
+<li>Compose crea una <strong>red bridge</strong> por defecto para el proyecto. Todos los servicios se conectan a esa red.</li>
+<li>En esa red, hay <strong>DNS interno</strong>: puedes conectar de un servicio a otro por <strong>nombre de servicio</strong>.</li>
+<li>En pgAdmin, al registrar el servidor, usa como <strong>host</strong>: <code>db</code> (no se necesita IP ni publicar <code>5432</code>).</li>
+</ul>
+<hr />
+<h2 id="4-puesta-en-marcha-y-uso">4) Puesta en marcha y uso</h2>
+<h3 id="41-preparacion-si-external-true-en-el-volumen">4.1 Preparación (si <code>external: true</code> en el volumen)</h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>docker<span class="w"> </span>volume<span class="w"> </span>create<span class="w"> </span>postgres-db
+</span></code></pre></div>
+<h3 id="42-arranque">4.2 Arranque</h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+</span></code></pre></div>
+<h3 id="43-acceso-a-pgadmin">4.3 Acceso a pgAdmin</h3>
+<ul>
+<li>Navegador: <code>http://localhost:8080/</code></li>
+<li>Email/Password: los definidos en <code>PGADMIN_DEFAULT_EMAIL</code> y <code>PGADMIN_DEFAULT_PASSWORD</code>.</li>
+</ul>
+<h3 id="44-registrar-el-servidor-postgresql-en-pgadmin">4.4 Registrar el servidor PostgreSQL en pgAdmin</h3>
+<ol>
+<li><strong>Servers → Register → Server…</strong></li>
+<li><strong>General → Name</strong>: (cualquiera, ej. <code>PostgresLocal</code>)</li>
+<li><strong>Connection</strong>:</li>
+<li><strong>Host name/address</strong>: <code>db</code></li>
+<li><strong>Port</strong>: <code>5432</code></li>
+<li><strong>Maintenance DB</strong>: <code>postgres</code></li>
+<li><strong>Username</strong>: <code>postgres</code></li>
+<li><strong>Password</strong>: <code>123456</code> (o la de tu <code>.env</code>)</li>
+<li>Guardar y conectar.</li>
+</ol>
+<hr />
+<h2 id="5-comandos-utiles-del-ciclo-de-vida">5) Comandos útiles del ciclo de vida</h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>ps<span class="w">                  </span><span class="c1"># listar contenedores del proyecto</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>-f<span class="w">             </span><span class="c1"># logs de todos (follow)</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>db<span class="w">          </span><span class="c1"># logs solo de db</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>pgAdmin<span class="w">     </span><span class="c1"># logs solo de pgAdmin</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>docker<span class="w"> </span>compose<span class="w"> </span>down<span class="w">                </span><span class="c1"># parar y borrar contenedores/red (conservar datos)</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>docker<span class="w"> </span>compose<span class="w"> </span>down<span class="w"> </span>-v<span class="w">             </span><span class="c1"># ⚠️ borra también volúmenes/datos</span>
+</span></code></pre></div>
+<hr />
+<h2 id="6-version-mejorada-con-env-y-healthcheck">6) Versión “mejorada” con <code>.env</code> y <code>healthcheck</code></h2>
+<p><strong>.env (en la misma carpeta):</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>POSTGRES_PASSWORD=123456
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>PGADMIN_DEFAULT_EMAIL=superman@google.com
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>PGADMIN_DEFAULT_PASSWORD=123456
+</span></code></pre></div></p>
+<p><strong>docker-compose.yml:</strong>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nt">services</span><span class="p">:</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="nt">db</span><span class="p">:</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres:15.1</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres-db:/var/lib/postgresql/data</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">      </span><span class="nt">POSTGRES_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${POSTGRES_PASSWORD}</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">    </span><span class="nt">healthcheck</span><span class="p">:</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">      </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;CMD-SHELL&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;pg_isready</span><span class="nv"> </span><span class="s">-U</span><span class="nv"> </span><span class="s">postgres</span><span class="nv"> </span><span class="s">||</span><span class="nv"> </span><span class="s">exit</span><span class="nv"> </span><span class="s">1&quot;</span><span class="p p-Indicator">]</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">      </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5s</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3s</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="w">      </span><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="w">  </span><span class="nt">pgAdmin</span><span class="p">:</span>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dpage/pgadmin4:6.17</span>
+</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span>
+</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="w">      </span><span class="nt">db</span><span class="p">:</span>
+</span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="w">        </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">service_healthy</span>
+</span><span id="__span-10-19"><a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a><span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+</span><span id="__span-10-20"><a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;8080:80&quot;</span>
+</span><span id="__span-10-21"><a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a><span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+</span><span id="__span-10-22"><a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a><span class="w">      </span><span class="nt">PGADMIN_DEFAULT_EMAIL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${PGADMIN_DEFAULT_EMAIL}</span>
+</span><span id="__span-10-23"><a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a><span class="w">      </span><span class="nt">PGADMIN_DEFAULT_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${PGADMIN_DEFAULT_PASSWORD}</span>
+</span><span id="__span-10-24"><a id="__codelineno-10-24" name="__codelineno-10-24" href="#__codelineno-10-24"></a>
+</span><span id="__span-10-25"><a id="__codelineno-10-25" name="__codelineno-10-25" href="#__codelineno-10-25"></a><span class="nt">volumes</span><span class="p">:</span>
+</span><span id="__span-10-26"><a id="__codelineno-10-26" name="__codelineno-10-26" href="#__codelineno-10-26"></a><span class="w">  </span><span class="nt">postgres-db</span><span class="p">:</span>
+</span><span id="__span-10-27"><a id="__codelineno-10-27" name="__codelineno-10-27" href="#__codelineno-10-27"></a><span class="w">    </span><span class="c1"># Si quieres que Compose lo cree, quita external</span>
+</span><span id="__span-10-28"><a id="__codelineno-10-28" name="__codelineno-10-28" href="#__codelineno-10-28"></a><span class="w">    </span><span class="nt">external</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span></code></pre></div></p>
+<blockquote>
+<p><strong>Notas:</strong>
+- Si prefieres que Compose <strong>cree</strong> el volumen: 
+  <div class="language-yaml highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">volumes</span><span class="p">:</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="nt">postgres-db</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span>
+</span></code></pre></div></p>
+<ul>
+<li>
+<p>Evita <code>container_name</code> para permitir escalado (<code>--scale</code>) sin colisiones de nombres.</p>
+</li>
+<li>
+<p>Mejora de seguridad: no dejes contraseñas en claro en el YAML; usa <code>.env</code> o inyección desde CI/CD.</p>
+</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="6-bis-version-mejorada-con-volumen-de-datos-mapeado-a-data-bind-mount">6 bis) Versión “mejorada” con <strong>volumen de datos mapeado a <code>./data</code></strong> (bind mount)</h2>
+<blockquote>
+<p>En esta variante, en lugar de un volumen <strong>nombrado</strong>, usamos un <strong>bind mount</strong> para que los datos de Postgres vivan en una carpeta del <strong>host</strong> llamada <code>./data</code>. Esto facilita inspeccionar/copiar respaldos desde tu sistema de archivos.</p>
+</blockquote>
+<h3 id="preparacion">Preparación</h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>data
+</span></code></pre></div>
+<blockquote>
+<p><strong>Linux (permisos):</strong> si al arrancar ves errores de permisos, puedes dar propiedad a la carpeta para el usuario del contenedor (suele ser UID <code>999</code> en la imagen oficial):<br />
+<code>sudo chown -R 999:999 ./data</code><br />
+(También puedes probar primero sin cambiar permisos; en muchos entornos funciona sin ajustes).</p>
+</blockquote>
+<h3 id="env-igual-que-antes"><code>.env</code> (igual que antes)</h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>POSTGRES_PASSWORD=123456
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>PGADMIN_DEFAULT_EMAIL=superman@google.com
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>PGADMIN_DEFAULT_PASSWORD=123456
+</span></code></pre></div>
+<h3 id="docker-composeyml-bind-mount-a-data"><code>docker-compose.yml</code> (bind mount a <code>./data</code>)</h3>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nt">services</span><span class="p">:</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">  </span><span class="nt">db</span><span class="p">:</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres:15.1</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./data:/var/lib/postgresql/data</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">      </span><span class="nt">POSTGRES_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${POSTGRES_PASSWORD}</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">    </span><span class="nt">healthcheck</span><span class="p">:</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="w">      </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;CMD-SHELL&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;pg_isready</span><span class="nv"> </span><span class="s">-U</span><span class="nv"> </span><span class="s">postgres</span><span class="nv"> </span><span class="s">||</span><span class="nv"> </span><span class="s">exit</span><span class="nv"> </span><span class="s">1&quot;</span><span class="p p-Indicator">]</span>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="w">      </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5s</span>
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3s</span>
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a><span class="w">      </span><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>
+</span><span id="__span-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a><span class="w">  </span><span class="nt">pgAdmin</span><span class="p">:</span>
+</span><span id="__span-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dpage/pgadmin4:6.17</span>
+</span><span id="__span-14-16"><a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a><span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span>
+</span><span id="__span-14-17"><a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a><span class="w">      </span><span class="nt">db</span><span class="p">:</span>
+</span><span id="__span-14-18"><a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a><span class="w">        </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">service_healthy</span>
+</span><span id="__span-14-19"><a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a><span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+</span><span id="__span-14-20"><a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;8080:80&quot;</span>
+</span><span id="__span-14-21"><a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a><span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+</span><span id="__span-14-22"><a id="__codelineno-14-22" name="__codelineno-14-22" href="#__codelineno-14-22"></a><span class="w">      </span><span class="nt">PGADMIN_DEFAULT_EMAIL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${PGADMIN_DEFAULT_EMAIL}</span>
+</span><span id="__span-14-23"><a id="__codelineno-14-23" name="__codelineno-14-23" href="#__codelineno-14-23"></a><span class="w">      </span><span class="nt">PGADMIN_DEFAULT_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${PGADMIN_DEFAULT_PASSWORD}</span>
+</span></code></pre></div>
+<blockquote>
+<p><strong>Notas:</strong></p>
+<ul>
+<li>
+<p>Ya <strong>no</strong> hay bloque <code>volumes:</code> top‑level porque no usamos un volumen <strong>nombrado</strong>; montamos directamente el directorio del host <code>./data</code>.</p>
+</li>
+<li>
+<p>En Windows/macOS con Docker Desktop, la ruta relativa <code>./data</code> funciona dentro de Compose. Asegúrate de que la carpeta del proyecto está <strong>compartida</strong> (Settings → Resources → File Sharing) si fuese necesario.</p>
+</li>
+<li>
+<p>Este enfoque es ideal en <strong>desarrollo</strong> y para <strong>formación</strong>, porque puedes ver y versionar (con cuidado) lo que se escribe en <code>./data</code>. En <strong>producción</strong>, los volúmenes <strong>nombrados</strong> suelen dar mejor portabilidad y rendimiento.</p>
+</li>
+</ul>
+</blockquote>
+<h2 id="7-variantes-comunes">7) Variantes comunes</h2>
+<ul>
+<li>
+<p><strong>Publicar el puerto 5432 de Postgres</strong> (clientes desde el host):
+  <div class="language-yaml highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="nt">services</span><span class="p">:</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span><span class="nt">db</span><span class="p">:</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;5432:5432&quot;</span>
+</span></code></pre></div>
+  <em>No es necesario</em> para que pgAdmin se conecte internamente.</p>
+</li>
+<li>
+<p><strong>Bind mount de configuración</strong> (ej. <code>postgresql.conf</code>):
+  <div class="language-yaml highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nt">services</span><span class="p">:</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span><span class="nt">db</span><span class="p">:</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres-db:/var/lib/postgresql/data</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./postgresql.conf:/etc/postgresql/postgresql.conf:ro</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="w">    </span><span class="c1"># y referenciarlo en command: si es necesario</span>
+</span></code></pre></div></p>
+</li>
+<li>
+<p><strong>Política de reinicio</strong>:
+  <div class="language-yaml highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nt">services</span><span class="p">:</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">  </span><span class="nt">db</span><span class="p">:</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">  </span><span class="nt">pgAdmin</span><span class="p">:</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
+</span></code></pre></div></p>
+</li>
+</ul>
+<hr />
+<h2 id="8-solucion-de-problemas-faq">8) Solución de problemas (FAQ)</h2>
+<ul>
+<li><strong>pgAdmin no conecta a <code>db</code></strong>  </li>
+<li>Revisa <code>docker compose ps</code> y <code>docker compose logs -f db</code>.</li>
+<li>Asegúrate de haber usado <strong>host = <code>db</code></strong> y no <code>localhost</code> en pgAdmin.</li>
+<li>
+<p>Si usas <code>depends_on</code>, recuerda que no espera “readiness”. Añade <code>healthcheck</code> como se muestra.</p>
+</li>
+<li>
+<p><strong>Error de volumen externo no encontrado</strong>  </p>
+</li>
+<li>
+<p>Crea el volumen antes: <code>docker volume create postgres-db</code>, o elimina <code>external: true</code> para que lo gestione Compose.</p>
+</li>
+<li>
+<p><strong>Permisos o puertos ocupados</strong>  </p>
+</li>
+<li>Comprueba si hay otro Postgres/pgAdmin usando esos puertos (<code>5432</code>, <code>8080</code>).</li>
+<li>Ajusta puertos host, p. ej., <code>8081:80</code> si <code>8080</code> ya está ocupado.</li>
+</ul>
+<hr />
+<h2 id="9-resumen-de-aprendizaje-clave">9) Resumen de aprendizaje clave</h2>
+<ul>
+<li><strong>Servicios</strong>: cada bloque representa un contenedor y su configuración (imagen, variables, puertos…).  </li>
+<li><strong>Volúmenes</strong>: <code>postgres-db</code> persiste datos; con <code>external: true</code> debes crearlo antes.  </li>
+<li><strong>Red interna</strong>: Compose crea una red y resuelve nombres de servicio (usa <code>db</code> como host en pgAdmin).  </li>
+<li><strong>Orden vs. readiness</strong>: <code>depends_on</code> ordena arranque; para readiness usa <code>healthcheck</code>.  </li>
+<li><strong>Buenas prácticas</strong>: <code>.env</code>, versiones fijas de imágenes, evitar <code>container_name</code>, logs con <code>docker compose logs -f</code> y limpieza cuidadosa con <code>down</code>/<code>down -v</code>.</li>
+</ul>
+<hr />
+<p>¿Quieres que lo complemente con capturas, una rúbrica de evaluación para el aula, o preguntas de verificación para tus alumnos?</p>
+<hr />
+<h2 id="10-preguntas-de-verificacion-para-el-alumnado">10) Preguntas de verificación para el alumnado</h2>
+<h3 id="a-conceptuales-respuesta-corta">A. Conceptuales (respuesta corta)</h3>
+<ol>
+<li>¿Qué relación existe entre <strong>servicio</strong> y <strong>contenedor</strong> en Docker Compose?</li>
+<li>¿Qué efecto tiene este mapeo de volumen: <code>postgres-db:/var/lib/postgresql/data</code>?</li>
+<li>¿Qué implica declarar <code>postgres-db</code> como <strong><code>external: true</code></strong> en el bloque <code>volumes</code>?</li>
+<li>¿Para qué sirve <code>depends_on</code> y cuál es su <strong>limitación</strong> en cuanto a “readiness” de la base de datos?</li>
+<li>¿Cómo se resuelven los nombres de servicio en Compose y qué <strong>hostname</strong> usarías en pgAdmin para conectar a Postgres?</li>
+<li>¿Es necesario publicar el puerto <code>5432</code> para que <strong>pgAdmin</strong> se conecte a <strong>db</strong>? ¿Por qué?</li>
+<li>¿Qué ventajas aporta usar un archivo <strong><code>.env</code></strong> en lugar de escribir credenciales en el <code>docker-compose.yml</code>?</li>
+<li>Explica brevemente qué es un <strong>healthcheck</strong> y por qué es útil en este stack.</li>
+<li>¿Qué diferencia hay entre <strong>publicar</strong> un puerto (<code>ports:</code>) y comunicar contenedores mediante la <strong>red interna</strong> de Compose?</li>
+<li>¿Qué ocurrirá con los <strong>datos</strong> si haces <code>docker compose down -v</code>?</li>
+</ol>
+<h3 id="b-verdadero-falso">B. Verdadero / Falso</h3>
+<ol>
+<li>Compose crea una <strong>red bridge</strong> por defecto para el proyecto. (V/F)  </li>
+<li><code>depends_on</code> garantiza que la base de datos esté lista para aceptar conexiones. (V/F)  </li>
+<li>Fijar <code>container_name</code> hace más fácil el <strong>escalado</strong> (<code>--scale</code>). (V/F)  </li>
+<li>Con <code>external: true</code>, Compose <strong>crea</strong> el volumen si no existe. (V/F)  </li>
+<li>En la red interna de Compose, puedo usar el <strong>nombre del servicio</strong> como hostname. (V/F)  </li>
+<li>Publicar <code>8080:80</code> hace accesible pgAdmin desde el <strong>host</strong> en <code>http://localhost:8080</code>. (V/F)  </li>
+<li>Los datos de Postgres se guardan <strong>siempre</strong> dentro del contenedor aunque uses volúmenes. (V/F)  </li>
+<li>Puedo ver los logs de la base con <code>docker compose logs -f db</code>. (V/F)  </li>
+<li>Usar <code>.env</code> permite parametrizar credenciales y evitar hardcodearlas en el YAML. (V/F)  </li>
+<li><code>docker compose down</code> borra contenedores y <strong>siempre</strong> borra volúmenes. (V/F)</li>
+</ol>
+<h3 id="c-eleccion-multiple-elige-una">C. Elección múltiple (elige una)</h3>
+<ol>
+<li>
+<p>¿Cómo se <strong>publica</strong> el puerto web de pgAdmin en el host según el YAML dado?<br />
+   A) <code>expose: "8080:80"</code><br />
+   B) <code>ports: ["8080:80"]</code><br />
+   C) <code>port: 8080-&gt;80</code><br />
+   D) <code>map: 8080:80</code></p>
+</li>
+<li>
+<p>¿Qué entrada de <strong>hostname</strong> corresponde al servicio de Postgres desde pgAdmin?<br />
+   A) <code>localhost</code><br />
+   B) <code>127.0.0.1</code><br />
+   C) <code>db</code><br />
+   D) <code>postgres_database</code></p>
+</li>
+<li>
+<p>¿Qué comando ves como <strong>recomendado</strong> para ver logs en tiempo real del servicio db con Compose v2?<br />
+   A) <code>docker logs -f postgres_database</code><br />
+   B) <code>docker compose logs -f db</code><br />
+   C) <code>docker-compose log -f db</code><br />
+   D) <code>docker ps -f db</code></p>
+</li>
+<li>
+<p>Para <strong>conservar</strong> los datos del volumen al parar el stack, ¿qué comando usarías?<br />
+   A) <code>docker compose down</code><br />
+   B) <code>docker compose down -v</code><br />
+   C) <code>docker compose stop &amp;&amp; docker compose rm -f -v</code><br />
+   D) <code>docker system prune -a --volumes</code></p>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Cuestiones</p>
+<ol>
+<li>Ver la lista de contenedores de este proyecto con Compose.  </li>
+<li>Seguir los logs <strong>solo</strong> de pgAdmin.  </li>
+<li>Parar y <strong>borrar</strong> contenedores/red <strong>sin</strong> borrar volúmenes.  </li>
+<li>Parar y <strong>borrar todo</strong>, <strong>incluyendo</strong> volúmenes (⚠️ datos).  </li>
+<li>Crear el volumen externo <code>postgres-db</code> si aún no existe.  </li>
+<li>Inspeccionar en qué redes está conectado el contenedor de pgAdmin.  </li>
+<li>Mostrar solo las <strong>últimas 50 líneas</strong> de logs del servicio <code>db</code> con Compose.</li>
+</ol>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["content.code.copy"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+    
+  </body>
+</html>
