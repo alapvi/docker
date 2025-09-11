@@ -18,7 +18,7 @@
       
       
       <link rel="icon" href="../../images/logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.19">
     
     
       
@@ -1069,6 +1069,10 @@ Docker Hub (registro de imágenes): <a href="https://hub.docker.com/">https://hu
 <h2 id="1-fundamentos-de-docker">1) Fundamentos de Docker</h2>
 <h3 id="11-que-es-docker">1.1 ¿Qué es Docker?</h3>
 <p><strong>Docker</strong> es una plataforma para crear, distribuir y ejecutar aplicaciones dentro de <strong>contenedores</strong>. Un contenedor es una instancia <strong>aislada</strong> de una <strong>imagen</strong> (plantilla inmutable que incluye el sistema de archivos y metadatos para ejecutar un proceso). Los contenedores comparten el kernel del sistema anfitrión, lo que los hace <strong>ligeros</strong> y <strong>rápidos</strong> al compararlos con máquinas virtuales tradicionales.</p>
+<figure>
+    <img alt="&quot;Docker vs Virtual Machines&quot;" src="../images/dockerintro_01.png" width="100%" />
+    <figcaption>Virtual Machines vs Dockers</figcaption>
+</figure>
 <ul>
 <li><strong>Imagen</strong>: blueprint/capa de software de solo lectura (taggeada por versiones, ej. <code>nginx:1.27-alpine</code>).  </li>
 <li><strong>Contenedor</strong>: instancia en ejecución de una imagen; tiene su propio FS, procesos, red y configuración.  </li>
@@ -1078,7 +1082,7 @@ Docker Hub (registro de imágenes): <a href="https://hub.docker.com/">https://hu
 </ul>
 <p><strong>Referencias:</strong><br />
 - Get Started: <a href="https://docs.docker.com/get-started/">https://docs.docker.com/get-started/</a><br />
-- Overview: <a href="https://docs.docker.com/guides/overview/what-is-docker/">https://docs.docker.com/guides/overview/what-is-docker/</a></p>
+- Overview: <a href="https://docs.docker.com/get-started/docker-overview//">https://docs.docker.com/get-started/docker-overview//</a></p>
 <hr />
 <h3 id="12-hola-mundo-con-docker">1.2 Hola Mundo con Docker</h3>
 <p>Arrancamos un contenedor efímero de Alpine Linux, ejecutamos un comando y salimos. La opción <code>--rm</code> borra el contenedor al terminar:</p>
