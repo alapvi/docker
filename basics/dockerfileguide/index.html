@@ -17,8 +17,11 @@
         <link rel="next" href="../actjavadocker/">
       
       
+        
+      
+      
       <link rel="icon" href="../../images/logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.19">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.4">
     
     
       
@@ -26,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -52,7 +55,6 @@
     
       
 
-    
     
     
   </head>
@@ -235,9 +237,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     Presentación
+  
+
     
   </span>
+  
   
 
       </a>
@@ -270,9 +277,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     Docker
+  
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -281,7 +293,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_2">
             <span class="md-nav__icon md-icon"></span>
-            Docker
+            
+  
+    Docker
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -297,9 +313,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     Introducción
+  
+
     
   </span>
+  
   
 
       </a>
@@ -320,9 +341,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     Conceptos básicos
+  
+
     
   </span>
+  
   
 
       </a>
@@ -343,9 +369,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     Actividad MySQL+phpMyAdmin
+  
+
     
   </span>
+  
   
 
       </a>
@@ -366,9 +397,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     Actividad PostgreSQL+pgAdmin
+  
+
     
   </span>
+  
   
 
       </a>
@@ -389,9 +425,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     Docker Compose
+  
+
     
   </span>
+  
   
 
       </a>
@@ -421,9 +462,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     Dockerfile
+  
+
     
   </span>
+  
   
 
           <span class="md-nav__icon md-icon"></span>
@@ -434,9 +480,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     Dockerfile
+  
+
     
   </span>
+  
   
 
       </a>
@@ -459,7 +510,9 @@
         <li class="md-nav__item">
   <a href="#0-requisitos-previos" class="md-nav__link">
     <span class="md-ellipsis">
-      0) Requisitos previos
+      
+        0) Requisitos previos
+      
     </span>
   </a>
   
@@ -468,7 +521,9 @@
         <li class="md-nav__item">
   <a href="#1-estructura-minima-del-proyecto" class="md-nav__link">
     <span class="md-ellipsis">
-      1) Estructura mínima del proyecto
+      
+        1) Estructura mínima del proyecto
+      
     </span>
   </a>
   
@@ -477,7 +532,9 @@
         <li class="md-nav__item">
   <a href="#2-nuestro-primer-contenedor" class="md-nav__link">
     <span class="md-ellipsis">
-      2) Nuestro primer contenedor
+      
+        2) Nuestro primer contenedor
+      
     </span>
   </a>
   
@@ -487,7 +544,9 @@
           <li class="md-nav__item">
   <a href="#21-fichero-crontaskpy" class="md-nav__link">
     <span class="md-ellipsis">
-      2.1) Fichero cronTask.py
+      
+        2.1) Fichero cronTask.py
+      
     </span>
   </a>
   
@@ -496,7 +555,9 @@
           <li class="md-nav__item">
   <a href="#22-fichero-requirementstxt" class="md-nav__link">
     <span class="md-ellipsis">
-      2.2) Fichero requirements.txt
+      
+        2.2) Fichero requirements.txt
+      
     </span>
   </a>
   
@@ -505,7 +566,9 @@
           <li class="md-nav__item">
   <a href="#23-dockerfile-minimo-basado-en-alpine" class="md-nav__link">
     <span class="md-ellipsis">
-      2.3) Dockerfile (mínimo basado en Alpine)
+      
+        2.3) Dockerfile (mínimo basado en Alpine)
+      
     </span>
   </a>
   
@@ -514,7 +577,9 @@
           <li class="md-nav__item">
   <a href="#24-construir-y-etiquetar-la-imagen-como-100" class="md-nav__link">
     <span class="md-ellipsis">
-      2.4) Construir y etiquetar la imagen como 1.0.0
+      
+        2.4) Construir y etiquetar la imagen como 1.0.0
+      
     </span>
   </a>
   
@@ -523,7 +588,9 @@
           <li class="md-nav__item">
   <a href="#25-ejecutar-la-imagen" class="md-nav__link">
     <span class="md-ellipsis">
-      2.5) Ejecutar la imagen
+      
+        2.5) Ejecutar la imagen
+      
     </span>
   </a>
   
@@ -537,7 +604,9 @@
         <li class="md-nav__item">
   <a href="#3-reconstruimos-la-imagen-anterior-version-200" class="md-nav__link">
     <span class="md-ellipsis">
-      3) Reconstruimos la imagen anterior - Versión 2.0.0
+      
+        3) Reconstruimos la imagen anterior - Versión 2.0.0
+      
     </span>
   </a>
   
@@ -547,7 +616,9 @@
           <li class="md-nav__item">
   <a href="#31-edita-crontaskpy-para-leer-interval_seconds" class="md-nav__link">
     <span class="md-ellipsis">
-      3.1) Edita cronTask.py para leer INTERVAL_SECONDS
+      
+        3.1) Edita cronTask.py para leer INTERVAL_SECONDS
+      
     </span>
   </a>
   
@@ -556,7 +627,9 @@
           <li class="md-nav__item">
   <a href="#32-reconstruir-la-imagen-como-200" class="md-nav__link">
     <span class="md-ellipsis">
-      3.2) Reconstruir la imagen como 2.0.0
+      
+        3.2) Reconstruir la imagen como 2.0.0
+      
     </span>
   </a>
   
@@ -565,7 +638,9 @@
           <li class="md-nav__item">
   <a href="#33-ejecutar-la-imagen-200-con-y-sin-variable-de-entorno" class="md-nav__link">
     <span class="md-ellipsis">
-      3.3) Ejecutar la imagen 2.0.0 con y sin variable de entorno
+      
+        3.3) Ejecutar la imagen 2.0.0 con y sin variable de entorno
+      
     </span>
   </a>
   
@@ -579,7 +654,9 @@
         <li class="md-nav__item">
   <a href="#4-comprobar-versiones-instaladas-y-contenedores" class="md-nav__link">
     <span class="md-ellipsis">
-      4) Comprobar versiones instaladas y contenedores
+      
+        4) Comprobar versiones instaladas y contenedores
+      
     </span>
   </a>
   
@@ -588,7 +665,9 @@
         <li class="md-nav__item">
   <a href="#5-publicar-ambas-versiones-en-un-registro" class="md-nav__link">
     <span class="md-ellipsis">
-      5) Publicar ambas versiones en un registro
+      
+        5) Publicar ambas versiones en un registro
+      
     </span>
   </a>
   
@@ -597,7 +676,9 @@
         <li class="md-nav__item">
   <a href="#6-resumen" class="md-nav__link">
     <span class="md-ellipsis">
-      6) Resumen
+      
+        6) Resumen
+      
     </span>
   </a>
   
@@ -624,9 +705,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     Actividad java-weather
+  
+
     
   </span>
+  
   
 
       </a>
@@ -665,9 +751,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     Control de versiones
+  
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -676,7 +767,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            Control de versiones
+            
+  
+    Control de versiones
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -692,9 +787,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     Introducción
+  
+
     
   </span>
+  
   
 
       </a>
@@ -715,9 +815,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     Git
+  
+
     
   </span>
+  
   
 
       </a>
@@ -738,9 +843,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     Instalación de Git
+  
+
     
   </span>
+  
   
 
       </a>
@@ -761,9 +871,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     Uso básico de Git
+  
+
     
   </span>
+  
   
 
       </a>
@@ -784,9 +899,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     Uso avanzado de Git
+  
+
     
   </span>
+  
   
 
       </a>
@@ -807,9 +927,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     Ramas
+  
+
     
   </span>
+  
   
 
       </a>
@@ -830,9 +955,42 @@
   
   
   <span class="md-ellipsis">
+    
+  
     Git Stash y Git Rebase
+  
+
     
   </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../git_gith/mkdocs_basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mkdocs
+  
+
+    
+  </span>
+  
   
 
       </a>
@@ -853,9 +1011,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     Mkdocs y GitHub
+  
+
     
   </span>
+  
   
 
       </a>
@@ -900,7 +1063,9 @@
         <li class="md-nav__item">
   <a href="#0-requisitos-previos" class="md-nav__link">
     <span class="md-ellipsis">
-      0) Requisitos previos
+      
+        0) Requisitos previos
+      
     </span>
   </a>
   
@@ -909,7 +1074,9 @@
         <li class="md-nav__item">
   <a href="#1-estructura-minima-del-proyecto" class="md-nav__link">
     <span class="md-ellipsis">
-      1) Estructura mínima del proyecto
+      
+        1) Estructura mínima del proyecto
+      
     </span>
   </a>
   
@@ -918,7 +1085,9 @@
         <li class="md-nav__item">
   <a href="#2-nuestro-primer-contenedor" class="md-nav__link">
     <span class="md-ellipsis">
-      2) Nuestro primer contenedor
+      
+        2) Nuestro primer contenedor
+      
     </span>
   </a>
   
@@ -928,7 +1097,9 @@
           <li class="md-nav__item">
   <a href="#21-fichero-crontaskpy" class="md-nav__link">
     <span class="md-ellipsis">
-      2.1) Fichero cronTask.py
+      
+        2.1) Fichero cronTask.py
+      
     </span>
   </a>
   
@@ -937,7 +1108,9 @@
           <li class="md-nav__item">
   <a href="#22-fichero-requirementstxt" class="md-nav__link">
     <span class="md-ellipsis">
-      2.2) Fichero requirements.txt
+      
+        2.2) Fichero requirements.txt
+      
     </span>
   </a>
   
@@ -946,7 +1119,9 @@
           <li class="md-nav__item">
   <a href="#23-dockerfile-minimo-basado-en-alpine" class="md-nav__link">
     <span class="md-ellipsis">
-      2.3) Dockerfile (mínimo basado en Alpine)
+      
+        2.3) Dockerfile (mínimo basado en Alpine)
+      
     </span>
   </a>
   
@@ -955,7 +1130,9 @@
           <li class="md-nav__item">
   <a href="#24-construir-y-etiquetar-la-imagen-como-100" class="md-nav__link">
     <span class="md-ellipsis">
-      2.4) Construir y etiquetar la imagen como 1.0.0
+      
+        2.4) Construir y etiquetar la imagen como 1.0.0
+      
     </span>
   </a>
   
@@ -964,7 +1141,9 @@
           <li class="md-nav__item">
   <a href="#25-ejecutar-la-imagen" class="md-nav__link">
     <span class="md-ellipsis">
-      2.5) Ejecutar la imagen
+      
+        2.5) Ejecutar la imagen
+      
     </span>
   </a>
   
@@ -978,7 +1157,9 @@
         <li class="md-nav__item">
   <a href="#3-reconstruimos-la-imagen-anterior-version-200" class="md-nav__link">
     <span class="md-ellipsis">
-      3) Reconstruimos la imagen anterior - Versión 2.0.0
+      
+        3) Reconstruimos la imagen anterior - Versión 2.0.0
+      
     </span>
   </a>
   
@@ -988,7 +1169,9 @@
           <li class="md-nav__item">
   <a href="#31-edita-crontaskpy-para-leer-interval_seconds" class="md-nav__link">
     <span class="md-ellipsis">
-      3.1) Edita cronTask.py para leer INTERVAL_SECONDS
+      
+        3.1) Edita cronTask.py para leer INTERVAL_SECONDS
+      
     </span>
   </a>
   
@@ -997,7 +1180,9 @@
           <li class="md-nav__item">
   <a href="#32-reconstruir-la-imagen-como-200" class="md-nav__link">
     <span class="md-ellipsis">
-      3.2) Reconstruir la imagen como 2.0.0
+      
+        3.2) Reconstruir la imagen como 2.0.0
+      
     </span>
   </a>
   
@@ -1006,7 +1191,9 @@
           <li class="md-nav__item">
   <a href="#33-ejecutar-la-imagen-200-con-y-sin-variable-de-entorno" class="md-nav__link">
     <span class="md-ellipsis">
-      3.3) Ejecutar la imagen 2.0.0 con y sin variable de entorno
+      
+        3.3) Ejecutar la imagen 2.0.0 con y sin variable de entorno
+      
     </span>
   </a>
   
@@ -1020,7 +1207,9 @@
         <li class="md-nav__item">
   <a href="#4-comprobar-versiones-instaladas-y-contenedores" class="md-nav__link">
     <span class="md-ellipsis">
-      4) Comprobar versiones instaladas y contenedores
+      
+        4) Comprobar versiones instaladas y contenedores
+      
     </span>
   </a>
   
@@ -1029,7 +1218,9 @@
         <li class="md-nav__item">
   <a href="#5-publicar-ambas-versiones-en-un-registro" class="md-nav__link">
     <span class="md-ellipsis">
-      5) Publicar ambas versiones en un registro
+      
+        5) Publicar ambas versiones en un registro
+      
     </span>
   </a>
   
@@ -1038,7 +1229,9 @@
         <li class="md-nav__item">
   <a href="#6-resumen" class="md-nav__link">
     <span class="md-ellipsis">
-      6) Resumen
+      
+        6) Resumen
+      
     </span>
   </a>
   
@@ -1054,6 +1247,7 @@
           
           
             <div class="md-content" data-md-component="content">
+              
               <article class="md-content__inner md-typeset">
                 
                   
@@ -1280,10 +1474,11 @@ Muestra contenedores en ejecución:
     
     
       
-      <script id="__config" type="application/json">{"base": "../..", "features": ["content.code.copy"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>
